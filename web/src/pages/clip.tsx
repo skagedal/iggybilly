@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import { ApiError, api } from "../api";
+import { ApiError, api, bandUrl } from "../api";
 import {
   FormatBadge,
   RenderingNote,
@@ -176,7 +176,7 @@ function Player({ clip }: { clip: ClipDetail }) {
         <Unplayable />
         <a
           className="download"
-          href={`/clips/${clip.id}/audio?download=1`}
+          href={bandUrl(`/clips/${clip.id}/audio?download=1`)}
           download={clip.originalFilename}
         >
           Download
@@ -208,7 +208,7 @@ function Player({ clip }: { clip: ClipDetail }) {
         </span>
         <a
           className="download"
-          href={`/clips/${clip.id}/audio?download=1`}
+          href={bandUrl(`/clips/${clip.id}/audio?download=1`)}
           download={clip.originalFilename}
         >
           Download

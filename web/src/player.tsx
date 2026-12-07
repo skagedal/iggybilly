@@ -10,6 +10,7 @@ import {
 import type { ReactNode, RefObject } from "react";
 import WaveSurfer from "wavesurfer.js";
 
+import { bandUrl } from "./api";
 import { Waveform } from "./components/Waveform";
 import { formatTime } from "./format";
 
@@ -85,9 +86,9 @@ export function trackFor(clip: {
     name: clip.name,
     uploader: clip.uploader,
     recordingDate: clip.recordingDate,
-    audioUrl: `/clips/${clip.id}/audio`,
-    clipHref: `/clips/${clip.id}`,
-    downloadUrl: `/clips/${clip.id}/audio?download=1`,
+    audioUrl: bandUrl(`/clips/${clip.id}/audio`),
+    clipHref: bandUrl(`/clips/${clip.id}`),
+    downloadUrl: bandUrl(`/clips/${clip.id}/audio?download=1`),
     downloadName: clip.originalFilename,
     peaks: clip.peaks,
     durationSeconds: clip.durationSeconds,

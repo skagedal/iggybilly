@@ -5,7 +5,7 @@ import type {
   ReactNode,
 } from "react";
 
-import { ApiError, api } from "../api";
+import { ApiError, api, bandUrl } from "../api";
 import { Layout } from "../components/Layout";
 import { Waveform } from "../components/Waveform";
 import { WikiPanel } from "../components/WikiPanel";
@@ -399,7 +399,7 @@ function ClipCard({
       {handle}
       <div className="clip-body">
         <div className="clip-head">
-          <a className="clip-name" href={`/clips/${clip.id}`}>
+          <a className="clip-name" href={bandUrl(`/clips/${clip.id}`)}>
             {clip.name}
           </a>
           <FormatBadge format={clip.format} />
@@ -437,7 +437,7 @@ function ClipCard({
           )}
           <a
             className="download"
-            href={`/clips/${clip.id}/audio?download=1`}
+            href={bandUrl(`/clips/${clip.id}/audio?download=1`)}
             download={clip.originalFilename}
             title="Download"
           >

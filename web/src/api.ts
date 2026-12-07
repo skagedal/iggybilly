@@ -97,6 +97,10 @@ function currentBand(): string {
 const bandPath = (path: string) =>
   `/api/${encodeURIComponent(currentBand())}${path}`;
 
+/** `/<band>/…`, for pages and audio under the current band. */
+export const bandUrl = (path: string) =>
+  `/${encodeURIComponent(currentBand())}${path}`;
+
 export const api = {
   login: (username: string, password: string) =>
     post<void>("/api/login", { username, password }),

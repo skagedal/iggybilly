@@ -99,7 +99,10 @@ jobs:
     # not have to look like a failure in the meantime. Turn it on with
     # `gh variable set IOS_RELEASE --body enabled`.
     if: ${{ vars.IOS_RELEASE == 'enabled' }}
-    runs-on: macos-latest
+    # App Store Connect wants builds made with the iOS 27 SDK from April
+    # 2027 (ITMS-90725). The macos-26 image stops at Xcode 26; Xcode 27
+    # lives on its own image.
+    runs-on: xcode-27
     environment: release
     env:
       VERSION: ${{ needs.version.outputs.version }}
@@ -110,6 +113,8 @@ jobs:
         with:
           flutter-version-file: mobile/.fvmrc
           cache: true
+      - name: Show the Xcode and SDK
+        run: xcodebuild -version -sdk iphoneos
       - name: Make ci scripts executable
         run: chmod +x ci/*
       - name: Set up signing
